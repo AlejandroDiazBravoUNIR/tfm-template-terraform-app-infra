@@ -1,0 +1,28 @@
+name: Terraform apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: ${{ vars.PLATFORM_READY == 'true' }}
+    uses: AlejandroDiazBravoUNIR/tfm-reusable-workflows/.github/workflows/terraform.yml@main
+    with:
+      action: apply
+      aws_role_arn: ${{ vars.AWS_ROLE_ARN }}
+      aws_region: ${{ vars.AWS_REGION }}
+      state_bucket: ${{ vars.TF_STATE_BUCKET }}
+      lock_table: ${{ vars.TF_LOCK_TABLE }}
+      state_key: ${{ vars.TF_STATE_KEY }}

@@ -1,0 +1,5 @@
+environment_name = "{{environment_name}}"
+app_name         = "{{app_name}}"
+aws_region       = "{{aws_region}}"
+container_port   = "{{container_port}}"
+instance_type    = "{{instance_type}}"

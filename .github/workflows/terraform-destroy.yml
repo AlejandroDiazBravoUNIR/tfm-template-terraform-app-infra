@@ -1,0 +1,25 @@
+name: Terraform destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Escribe el nombre exacto de este repositorio para confirmar
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  destroy:
+    if: ${{ inputs.confirm == github.event.repository.name }}
+    uses: AlejandroDiazBravoUNIR/tfm-reusable-workflows/.github/workflows/terraform.yml@main
+    with:
+      action: destroy
+      aws_role_arn: ${{ vars.AWS_ROLE_ARN }}
+      aws_region: ${{ vars.AWS_REGION }}
+      state_bucket: ${{ vars.TF_STATE_BUCKET }}
+      lock_table: ${{ vars.TF_LOCK_TABLE }}
+      state_key: ${{ vars.TF_STATE_KEY }}
